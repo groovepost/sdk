@@ -57,7 +57,7 @@ This release retires tab-types, defineTabType/createGroovePostApp and the UI roo
 ## Dependency audit status
 
 On November 27, 2026, `npm audit` reports no vulnerabilities in the documentation
-build or REST example. The documentation build uses patched Vite 6.4.5. The countdown
+build or REST example. The documentation build uses patched Vite 6.4.6. The countdown
 and controls examples override DOMPurify to patch release 3.4.17, removing their
 critical advisory; the native lockfile refresh removes its high-severity findings.
 
