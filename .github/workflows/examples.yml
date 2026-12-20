@@ -44,7 +44,6 @@ jobs:
         run: |
           test -n "$PACKAGE_READ_TOKEN"
           npm config set @groovepost:registry https://npm.pkg.github.com --location=user
-          npm config set @danielmarkland:registry https://npm.pkg.github.com --location=user
           npm config set //npm.pkg.github.com/:_authToken "$PACKAGE_READ_TOKEN" --location=user
         env:
           PACKAGE_READ_TOKEN: ${{ secrets.PACKAGE_READ_TOKEN }}

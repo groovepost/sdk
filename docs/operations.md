@@ -1,6 +1,6 @@
 # Operation and MCP tool reference
 
-Generated from published SDK 0.6.8 and MCP 0.7.7. Do not edit by hand.
+Generated from published SDK 0.9.0 and MCP 0.9.0. Do not edit by hand.
 Run `npm run reference:generate` with registry read access to refresh.
 
 [Operation schemas](/operations.json) and [stdio MCP tool schemas](/mcp-tools.json)
@@ -67,13 +67,6 @@ Tenant-scoped operations require a selected tenant/environment; mutation authori
 | `put_data_slug_environment_collection_id` | `PUT /data/{slug}/{environment}/{collection}/{id}` | declared-data-access | Required | `api_put_data_slug_environment_collection_id` |
 | `patch_data_slug_environment_collection_id` | `PATCH /data/{slug}/{environment}/{collection}/{id}` | declared-data-access | Required | `api_patch_data_slug_environment_collection_id` |
 | `delete_data_slug_environment_collection_id` | `DELETE /data/{slug}/{environment}/{collection}/{id}` | declared-data-access | Required | `api_delete_data_slug_environment_collection_id` |
-| `get_apps_slug_environment_commerce_account_configuration` | `GET /apps/{slug}/{environment}/commerce/account/configuration` | owner-or-admin | Required | `api_get_apps_slug_environment_commerce_account_configuration` |
-| `put_apps_slug_environment_commerce_account_configuration` | `PUT /apps/{slug}/{environment}/commerce/account/configuration` | owner-or-admin | Required | `api_put_apps_slug_environment_commerce_account_configuration` |
-| `get_apps_slug_environment_commerce_account` | `GET /apps/{slug}/{environment}/commerce/account` | customer-session | Required | `api_get_apps_slug_environment_commerce_account` |
-| `post_apps_slug_environment_commerce_account_connect` | `POST /apps/{slug}/{environment}/commerce/account/connect` | customer-session | Required | `api_post_apps_slug_environment_commerce_account_connect` |
-| `post_apps_slug_environment_commerce_account_disconnect` | `POST /apps/{slug}/{environment}/commerce/account/disconnect` | customer-session | Required | `api_post_apps_slug_environment_commerce_account_disconnect` |
-| `get_apps_slug_environment_commerce_orders` | `GET /apps/{slug}/{environment}/commerce/orders` | customer-session | Required | `api_get_apps_slug_environment_commerce_orders` |
-| `get_apps_slug_environment_commerce_order` | `GET /apps/{slug}/{environment}/commerce/order` | customer-session | Required | `api_get_apps_slug_environment_commerce_order` |
 | `put_apps_slug_environment_commerce_connection` | `PUT /apps/{slug}/{environment}/commerce/connection` | owner-or-admin | Required | `api_put_apps_slug_environment_commerce_connection` |
 | `get_apps_slug_environment_commerce_products` | `GET /apps/{slug}/{environment}/commerce/products` | public | Required | `api_get_apps_slug_environment_commerce_products` |
 | `get_apps_slug_environment_commerce_product` | `GET /apps/{slug}/{environment}/commerce/product` | public | Required | `api_get_apps_slug_environment_commerce_product` |
@@ -133,8 +126,10 @@ Tenant-scoped operations require a selected tenant/environment; mutation authori
 | `publishing_update` | `PATCH /admin/{slug}/{environment}/publishing/{resource}/{id}` | editor | Required | `api_publishing_update` |
 | `publishing_delete` | `DELETE /admin/{slug}/{environment}/publishing/{resource}/{id}` | editor | Required | `api_publishing_delete` |
 | `publishing_versions` | `GET /admin/{slug}/{environment}/publishing/{resource}/{id}/versions` | editor | Required | `api_publishing_versions` |
+| `publishing_preview` | `GET /admin/{slug}/{environment}/publishing/{resource}/{id}/preview-link` | editor | Required | `api_publishing_preview` |
 | `publishing_restore` | `POST /admin/{slug}/{environment}/publishing/{resource}/{id}/restore` | editor | Required | `api_publishing_restore` |
-| `publishing_media_upload` | `POST /admin/{slug}/{environment}/media/upload` | editor | Required | `api_publishing_media_upload` |
+| `publishing_media_upload_create` | `POST /admin/{slug}/{environment}/media/uploads` | editor | Required | `api_publishing_media_upload_create` |
+| `publishing_media_upload_complete` | `POST /admin/{slug}/{environment}/media/uploads/{id}/complete` | editor | Required | `api_publishing_media_upload_complete` |
 | `admin_members_list` | `GET /admin/{slug}/members` | owner-or-admin | Required | `api_admin_members_list` |
 | `admin_member_change` | `PATCH /admin/{slug}/members/{id}` | owner-or-admin | Required | `api_admin_member_change` |
 | `admin_member_revoke` | `DELETE /admin/{slug}/members/{id}` | owner-or-admin | Required | `api_admin_member_revoke` |
@@ -165,6 +160,7 @@ Customer versus administrator access is enforced by the underlying REST operatio
 | `data_upsert` | upsert a scoped app entity through REST. Data is included on reads. Writes require the expected version and an operation ID for safe retries. |
 | `data_patch` | patch a scoped app entity through REST. Data is included on reads. Writes require the expected version and an operation ID for safe retries. |
 | `data_delete` | delete a scoped app entity through REST. Data is included on reads. Writes require the expected version and an operation ID for safe retries. |
+| `media_upload` | Upload an image to the configured tenant environment's media and return its record, with the public url. JPEG, PNG, WebP or AVIF up to 10 MiB and 40 megapixels; SVG up to 1 MiB, cleaned on upload. Reference it in content by its id. Requires editor access. |
 | `forms_list` | List enabled tenant/environment forms and their versions. |
 | `submission_status` | List submissions owned by the configured customer session. A reference alone grants no access. |
 | `draft_get` | Read an owned saved draft, photo completion and private history. |

@@ -10,7 +10,7 @@ Choose the interface that fits your workflow. All retain the caller’s REST per
 | Site design | [Design a site](site-design.md) | Versioned [design kit](design-agent-kit.md) |
 | Agents | [Agent quickstart](agents.md) | [Machine-readable operation schemas](operations.md) |
 
-Install exact [verified package versions](packages.md) through authenticated GitHub Packages.
+Install [the packages](packages.md) from GitHub Packages after [registry setup](getting-started.md).
 Local project scripts or `npx --no-install` use the reviewed installation; they do not fetch an unexpected release.
 No interface grants direct database/storage access or additional permissions.
 

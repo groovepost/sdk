@@ -27,14 +27,13 @@ Implementation lives in the private platform repository; this is the canonical c
 
 Use Node 22+; CI uses Node 24. Run `npm ci`, `npm test` and `npm run docs:build`.
 `npm run docs:dev` starts the local site. Ordinary docs builds require no private
-checkout or package credentials. Examples require authenticated GitHub Packages access.
+checkout or package credentials. Examples install from GitHub Packages (see getting started).
 
 `versions.json` records verified registry releases. To intentionally update pins,
 edit the inventory/example manifests and regenerate locks with package-read access.
 Run `npm run reference:generate` to regenerate the operation and MCP references from
 exact installed releases; authenticated CI runs `npm run reference:check` to detect drift.
 
-Packages remain 0.x and require GitHub Packages read authentication. npmjs distribution
-is not available. Package availability and hosted/customer/provider acceptance are separate.
+Packages remain 0.x and are public on GitHub Packages under the `@groovepost` scope. Package availability and hosted/customer/provider acceptance are separate.
 Operator procedures, credentials and release evidence stay outside this consumer repository.
 See [contributing](CONTRIBUTING.md) and [security reporting](SECURITY.md).
