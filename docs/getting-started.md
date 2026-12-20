@@ -2,41 +2,32 @@
 
 ## Requirements
 
-Use Node 22+ and npm. Have a Groovepost tenant, the configured API origin, and
-GitHub package read access. Documentation can be built without package access.
+Use Node 22+ and npm. Have a Groovepost tenant and the configured API origin.
 
-## Configure package access
+## Configure the registry
 
-Add a credential-free `.npmrc` to your app:
+GroovePost packages are public on GitHub Packages under one scope. Add this `.npmrc` to your app:
 
 ```ini
 @groovepost:registry=https://npm.pkg.github.com
-@danielmarkland:registry=https://npm.pkg.github.com
 ```
 
-GitHub Packages currently requires a personal access token (classic) with
-`read:packages` and access to the relevant packages; authorize organization SSO
-if required. GitHub CLI login alone is not npm package authentication.
-Authenticate interactively, keeping the token out of repository files:
+GitHub Packages asks every npm client for a token, even for public packages. Create a
+GitHub personal access token (classic) with only `read:packages`, then sign in once:
 
 ```sh
 npm login --scope=@groovepost --auth-type=legacy --registry=https://npm.pkg.github.com
 ```
 
-Use your GitHub username and the token when prompted for the password. Package
-permissions and organization policy must allow access; publication configuration
-alone does not prove packages are visible to every developer.
+Use your GitHub username and the token as the password. Keep the token out of repository files.
 
-## Install the current SDK
-
-Install the exact SDK version from the package inventory:
+## Install the SDK
 
 ```sh
-npm install --save-exact @groovepost/app-sdk@0.6.8
+npm install @groovepost/app-sdk
 ```
 
-See [the inventory](./packages.md) before selecting other packages. The SDK is
-ESM and ships declarations. Browser examples use React 19.2.6 where applicable.
+See [packages](./packages.md) for the other packages. The SDK is ESM and ships declarations.
 
 ## Make a call
 

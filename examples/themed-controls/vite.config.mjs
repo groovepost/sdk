@@ -13,7 +13,7 @@ export default defineConfig({
           "LICENSE_IBM_PLEX_MONO",
         ]) {
           const path = require.resolve(
-            `@danielmarkland/design-tokens/fonts/${name}`,
+            `@groovepost/design-tokens/fonts/${name}`,
           );
           this.emitFile({
             type: "asset",

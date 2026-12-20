@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Packages are public on GitHub Packages; setup needs only the `@groovepost` scope. Remove the retired `@danielmarkland` scope, update docs, examples and generated references to the latest releases (app-sdk 0.9.0, app-package 0.4.7, ui 0.3.20, app-native 0.2.2, cli 0.12.0, mcp 0.9.0).
+
 - Release corrected CLI 0.9.13 design guidance: use the installed manifest for versions, describe supported hero/post layouts, and distinguish offline authoring archives from JSON import. Refresh the verified toolkit inventory, example pins and generated references.
 
 - Refresh documentation, example and Pages workflows to current GitHub Actions releases.

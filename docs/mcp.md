@@ -1,12 +1,12 @@
 # MCP setup and reference
 
-`@groovepost/mcp@0.7.7` provides local stdio and an adapter for authenticated hosted
+`@groovepost/mcp` provides local stdio and an adapter for authenticated hosted
 Streamable HTTP. Both expose supported REST operations with the caller’s permissions.
 Start with the [operation reference](operations.md) and [authentication guide](authentication.md).
 
 ## Local stdio
 
-Install the exact package through [GitHub Packages](getting-started.md). Point the
+Install the package after [registry setup](getting-started.md). Point the
 MCP client at the installed binary; use an absolute path so startup does not download packages.
 A typical client configuration has this shape (client-specific secret injection varies):
 

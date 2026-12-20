@@ -17,9 +17,8 @@ remain subject to tenant configuration, permissions and hosted acceptance.
 
 ## Status
 
-Documentation and independently published packages have separate versions. Packages remain 0.x and use
-GitHub Packages with read authentication. npmjs distribution and a complete
-Shopify-derived UI component library are future work. The [architecture](./architecture.md)
+Documentation and independently published packages have separate versions. Packages remain 0.x and are
+public on GitHub Packages. A complete Shopify-derived UI component library is future work. The [architecture](./architecture.md)
 records that design direction without claiming every extension point is implemented.
 
 Use [onboarding](onboarding.md), [forms](forms-submissions.md), [services](services.md),

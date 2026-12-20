@@ -507,205 +507,163 @@
           "type": "object",
           "properties": {
             "document": {
-              "type": "object",
-              "properties": {
-                "version": {
-                  "type": "number",
-                  "enum": [
-                    1
-                  ]
-                },
-                "createdAt": {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                "resources": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 200,
-                    "pattern": "^[A-Za-z0-9_.:-]+$"
-                  },
-                  "minItems": 1,
-                  "maxItems": 100
-                },
-                "extensions": {
+              "oneOf": [
+                {
                   "type": "object",
-                  "additionalProperties": {
-                    "type": "number",
-                    "enum": [
-                      1
-                    ]
-                  }
-                },
-                "records": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "key": {
-                        "type": "string",
-                        "minLength": 1,
-                        "maxLength": 200,
-                        "pattern": "^[A-Za-z0-9_.:-]+$"
-                      },
-                      "resource": {
-                        "type": "string",
-                        "minLength": 1,
-                        "maxLength": 200,
-                        "pattern": "^[A-Za-z0-9_.:-]+$"
-                      },
-                      "current": {
-                        "type": "object",
-                        "properties": {
-                          "data": {
-                            "type": "object",
-                            "additionalProperties": {
-                              "nullable": true
-                            }
-                          },
-                          "references": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "path": {
-                                  "type": "array",
-                                  "items": {
-                                    "anyOf": [
-                                      {
-                                        "type": "string",
-                                        "minLength": 1
-                                      },
-                                      {
-                                        "type": "integer",
-                                        "minimum": 0
-                                      }
-                                    ]
-                                  },
-                                  "minItems": 1,
-                                  "maxItems": 100
-                                },
-                                "target": {
-                                  "type": "string",
-                                  "minLength": 1,
-                                  "maxLength": 200,
-                                  "pattern": "^[A-Za-z0-9_.:-]+$"
-                                }
-                              },
-                              "required": [
-                                "path",
-                                "target"
-                              ],
-                              "additionalProperties": false
-                            },
-                            "maxItems": 100000
-                          }
-                        },
-                        "required": [
-                          "data",
-                          "references"
-                        ],
-                        "additionalProperties": false
-                      },
-                      "draft": {
-                        "type": "boolean"
-                      },
-                      "published": {
-                        "type": "object",
-                        "properties": {
-                          "data": {
-                            "type": "object",
-                            "additionalProperties": {
-                              "nullable": true
-                            }
-                          },
-                          "references": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "path": {
-                                  "type": "array",
-                                  "items": {
-                                    "anyOf": [
-                                      {
-                                        "type": "string",
-                                        "minLength": 1
-                                      },
-                                      {
-                                        "type": "integer",
-                                        "minimum": 0
-                                      }
-                                    ]
-                                  },
-                                  "minItems": 1,
-                                  "maxItems": 100
-                                },
-                                "target": {
-                                  "type": "string",
-                                  "minLength": 1,
-                                  "maxLength": 200,
-                                  "pattern": "^[A-Za-z0-9_.:-]+$"
-                                }
-                              },
-                              "required": [
-                                "path",
-                                "target"
-                              ],
-                              "additionalProperties": false
-                            },
-                            "maxItems": 100000
-                          }
-                        },
-                        "required": [
-                          "data",
-                          "references"
-                        ],
-                        "additionalProperties": false
-                      },
-                      "asset": {
-                        "type": "string",
-                        "minLength": 1,
-                        "maxLength": 200,
-                        "pattern": "^[A-Za-z0-9_.:-]+$"
-                      }
+                  "properties": {
+                    "format": {
+                      "type": "string",
+                      "enum": [
+                        "groovepost-site"
+                      ]
                     },
-                    "required": [
-                      "key",
-                      "resource",
-                      "current",
-                      "draft"
-                    ],
-                    "additionalProperties": false
+                    "version": {
+                      "type": "number",
+                      "enum": [
+                        2
+                      ]
+                    },
+                    "exportedAt": {
+                      "type": "string"
+                    },
+                    "packageKind": {
+                      "type": "string",
+                      "enum": [
+                        "full"
+                      ]
+                    },
+                    "content": {
+                      "type": "object",
+                      "properties": {
+                        "authors": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "nullable": true
+                            }
+                          }
+                        },
+                        "categories": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "nullable": true
+                            }
+                          }
+                        },
+                        "tags": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "nullable": true
+                            }
+                          }
+                        },
+                        "entries": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "nullable": true
+                            }
+                          }
+                        },
+                        "navigation": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "nullable": true
+                            }
+                          }
+                        },
+                        "siteSettings": {
+                          "type": "object",
+                          "nullable": true,
+                          "additionalProperties": {
+                            "nullable": true
+                          }
+                        },
+                        "redirects": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "nullable": true
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "authors",
+                        "categories",
+                        "tags",
+                        "entries",
+                        "navigation",
+                        "siteSettings",
+                        "redirects"
+                      ]
+                    }
                   },
-                  "maxItems": 100000
-                },
-                "format": {
-                  "type": "string",
-                  "enum": [
-                    "groovepost-site"
+                  "required": [
+                    "format",
+                    "version",
+                    "exportedAt",
+                    "packageKind",
+                    "content"
                   ]
                 },
-                "packageKind": {
-                  "type": "string",
-                  "enum": [
-                    "theme",
-                    "full"
+                {
+                  "type": "object",
+                  "properties": {
+                    "format": {
+                      "type": "string",
+                      "enum": [
+                        "groovepost-site"
+                      ]
+                    },
+                    "version": {
+                      "type": "number",
+                      "enum": [
+                        2
+                      ]
+                    },
+                    "exportedAt": {
+                      "type": "string"
+                    },
+                    "packageKind": {
+                      "type": "string",
+                      "enum": [
+                        "theme"
+                      ]
+                    },
+                    "theme": {
+                      "type": "object",
+                      "properties": {
+                        "theme": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "nullable": true
+                          }
+                        },
+                        "buttons": {
+                          "nullable": true
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "format",
+                    "version",
+                    "exportedAt",
+                    "packageKind",
+                    "theme"
                   ]
                 }
-              },
-              "required": [
-                "version",
-                "createdAt",
-                "resources",
-                "extensions",
-                "records",
-                "format",
-                "packageKind"
-              ],
-              "additionalProperties": false
+              ]
             }
           },
           "required": [
@@ -730,205 +688,163 @@
           "type": "object",
           "properties": {
             "document": {
-              "type": "object",
-              "properties": {
-                "version": {
-                  "type": "number",
-                  "enum": [
-                    1
-                  ]
-                },
-                "createdAt": {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                "resources": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 200,
-                    "pattern": "^[A-Za-z0-9_.:-]+$"
-                  },
-                  "minItems": 1,
-                  "maxItems": 100
-                },
-                "extensions": {
+              "oneOf": [
+                {
                   "type": "object",
-                  "additionalProperties": {
-                    "type": "number",
-                    "enum": [
-                      1
-                    ]
-                  }
-                },
-                "records": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "key": {
-                        "type": "string",
-                        "minLength": 1,
-                        "maxLength": 200,
-                        "pattern": "^[A-Za-z0-9_.:-]+$"
-                      },
-                      "resource": {
-                        "type": "string",
-                        "minLength": 1,
-                        "maxLength": 200,
-                        "pattern": "^[A-Za-z0-9_.:-]+$"
-                      },
-                      "current": {
-                        "type": "object",
-                        "properties": {
-                          "data": {
-                            "type": "object",
-                            "additionalProperties": {
-                              "nullable": true
-                            }
-                          },
-                          "references": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "path": {
-                                  "type": "array",
-                                  "items": {
-                                    "anyOf": [
-                                      {
-                                        "type": "string",
-                                        "minLength": 1
-                                      },
-                                      {
-                                        "type": "integer",
-                                        "minimum": 0
-                                      }
-                                    ]
-                                  },
-                                  "minItems": 1,
-                                  "maxItems": 100
-                                },
-                                "target": {
-                                  "type": "string",
-                                  "minLength": 1,
-                                  "maxLength": 200,
-                                  "pattern": "^[A-Za-z0-9_.:-]+$"
-                                }
-                              },
-                              "required": [
-                                "path",
-                                "target"
-                              ],
-                              "additionalProperties": false
-                            },
-                            "maxItems": 100000
-                          }
-                        },
-                        "required": [
-                          "data",
-                          "references"
-                        ],
-                        "additionalProperties": false
-                      },
-                      "draft": {
-                        "type": "boolean"
-                      },
-                      "published": {
-                        "type": "object",
-                        "properties": {
-                          "data": {
-                            "type": "object",
-                            "additionalProperties": {
-                              "nullable": true
-                            }
-                          },
-                          "references": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "path": {
-                                  "type": "array",
-                                  "items": {
-                                    "anyOf": [
-                                      {
-                                        "type": "string",
-                                        "minLength": 1
-                                      },
-                                      {
-                                        "type": "integer",
-                                        "minimum": 0
-                                      }
-                                    ]
-                                  },
-                                  "minItems": 1,
-                                  "maxItems": 100
-                                },
-                                "target": {
-                                  "type": "string",
-                                  "minLength": 1,
-                                  "maxLength": 200,
-                                  "pattern": "^[A-Za-z0-9_.:-]+$"
-                                }
-                              },
-                              "required": [
-                                "path",
-                                "target"
-                              ],
-                              "additionalProperties": false
-                            },
-                            "maxItems": 100000
-                          }
-                        },
-                        "required": [
-                          "data",
-                          "references"
-                        ],
-                        "additionalProperties": false
-                      },
-                      "asset": {
-                        "type": "string",
-                        "minLength": 1,
-                        "maxLength": 200,
-                        "pattern": "^[A-Za-z0-9_.:-]+$"
-                      }
+                  "properties": {
+                    "format": {
+                      "type": "string",
+                      "enum": [
+                        "groovepost-site"
+                      ]
                     },
-                    "required": [
-                      "key",
-                      "resource",
-                      "current",
-                      "draft"
-                    ],
-                    "additionalProperties": false
+                    "version": {
+                      "type": "number",
+                      "enum": [
+                        2
+                      ]
+                    },
+                    "exportedAt": {
+                      "type": "string"
+                    },
+                    "packageKind": {
+                      "type": "string",
+                      "enum": [
+                        "full"
+                      ]
+                    },
+                    "content": {
+                      "type": "object",
+                      "properties": {
+                        "authors": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "nullable": true
+                            }
+                          }
+                        },
+                        "categories": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "nullable": true
+                            }
+                          }
+                        },
+                        "tags": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "nullable": true
+                            }
+                          }
+                        },
+                        "entries": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "nullable": true
+                            }
+                          }
+                        },
+                        "navigation": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "nullable": true
+                            }
+                          }
+                        },
+                        "siteSettings": {
+                          "type": "object",
+                          "nullable": true,
+                          "additionalProperties": {
+                            "nullable": true
+                          }
+                        },
+                        "redirects": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "nullable": true
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "authors",
+                        "categories",
+                        "tags",
+                        "entries",
+                        "navigation",
+                        "siteSettings",
+                        "redirects"
+                      ]
+                    }
                   },
-                  "maxItems": 100000
-                },
-                "format": {
-                  "type": "string",
-                  "enum": [
-                    "groovepost-site"
+                  "required": [
+                    "format",
+                    "version",
+                    "exportedAt",
+                    "packageKind",
+                    "content"
                   ]
                 },
-                "packageKind": {
-                  "type": "string",
-                  "enum": [
-                    "theme",
-                    "full"
+                {
+                  "type": "object",
+                  "properties": {
+                    "format": {
+                      "type": "string",
+                      "enum": [
+                        "groovepost-site"
+                      ]
+                    },
+                    "version": {
+                      "type": "number",
+                      "enum": [
+                        2
+                      ]
+                    },
+                    "exportedAt": {
+                      "type": "string"
+                    },
+                    "packageKind": {
+                      "type": "string",
+                      "enum": [
+                        "theme"
+                      ]
+                    },
+                    "theme": {
+                      "type": "object",
+                      "properties": {
+                        "theme": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "nullable": true
+                          }
+                        },
+                        "buttons": {
+                          "nullable": true
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "format",
+                    "version",
+                    "exportedAt",
+                    "packageKind",
+                    "theme"
                   ]
                 }
-              },
-              "required": [
-                "version",
-                "createdAt",
-                "resources",
-                "extensions",
-                "records",
-                "format",
-                "packageKind"
-              ],
-              "additionalProperties": false
+              ]
             },
             "preview": {
               "type": "object",
@@ -954,20 +870,13 @@
                     "type": "integer",
                     "minimum": 0
                   }
-                },
-                "mediaBytes": {
-                  "type": "number",
-                  "enum": [
-                    0
-                  ]
                 }
               },
               "required": [
                 "digest",
                 "destinationDigest",
                 "incoming",
-                "removed",
-                "mediaBytes"
+                "removed"
               ],
               "additionalProperties": false
             },
@@ -2243,171 +2152,6 @@
     }
   },
   {
-    "name": "api_get_apps_slug_environment_commerce_account_configuration",
-    "description": "GET /apps/{slug}/{environment}/commerce/account/configuration. REST permission: owner-or-admin.",
-    "inputSchema": {
-      "type": "object",
-      "properties": {},
-      "required": [],
-      "additionalProperties": false
-    }
-  },
-  {
-    "name": "api_put_apps_slug_environment_commerce_account_configuration",
-    "description": "PUT /apps/{slug}/{environment}/commerce/account/configuration. REST permission: owner-or-admin.",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "body": {
-          "type": "object",
-          "properties": {
-            "settings": {
-              "type": "object",
-              "nullable": true,
-              "properties": {
-                "clientId": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 500
-                },
-                "clientSecret": {
-                  "type": "string",
-                  "minLength": 16,
-                  "maxLength": 2000
-                },
-                "trustedOrigins": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "minItems": 1,
-                  "maxItems": 8
-                }
-              },
-              "required": [
-                "clientId",
-                "clientSecret",
-                "trustedOrigins"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "required": [
-            "settings"
-          ],
-          "additionalProperties": false
-        }
-      },
-      "required": [
-        "body"
-      ],
-      "additionalProperties": false
-    }
-  },
-  {
-    "name": "api_get_apps_slug_environment_commerce_account",
-    "description": "GET /apps/{slug}/{environment}/commerce/account. REST permission: customer-session.",
-    "inputSchema": {
-      "type": "object",
-      "properties": {},
-      "required": [],
-      "additionalProperties": false
-    }
-  },
-  {
-    "name": "api_post_apps_slug_environment_commerce_account_connect",
-    "description": "POST /apps/{slug}/{environment}/commerce/account/connect. REST permission: customer-session.",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "body": {
-          "type": "object",
-          "properties": {
-            "returnPath": {
-              "type": "string",
-              "maxLength": 1024
-            }
-          },
-          "additionalProperties": false
-        }
-      },
-      "required": [
-        "body"
-      ],
-      "additionalProperties": false
-    }
-  },
-  {
-    "name": "api_post_apps_slug_environment_commerce_account_disconnect",
-    "description": "POST /apps/{slug}/{environment}/commerce/account/disconnect. REST permission: customer-session.",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "body": {
-          "type": "object",
-          "properties": {},
-          "additionalProperties": false
-        }
-      },
-      "required": [
-        "body"
-      ],
-      "additionalProperties": false
-    }
-  },
-  {
-    "name": "api_get_apps_slug_environment_commerce_orders",
-    "description": "GET /apps/{slug}/{environment}/commerce/orders. REST permission: customer-session.",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "query": {
-          "type": "object",
-          "properties": {
-            "after": {
-              "type": "string",
-              "maxLength": 1024
-            }
-          },
-          "required": [],
-          "additionalProperties": false
-        }
-      },
-      "required": [],
-      "additionalProperties": false
-    }
-  },
-  {
-    "name": "api_get_apps_slug_environment_commerce_order",
-    "description": "GET /apps/{slug}/{environment}/commerce/order. REST permission: customer-session.",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "query": {
-          "type": "object",
-          "properties": {
-            "id": {
-              "type": "string",
-              "maxLength": 256
-            },
-            "after": {
-              "type": "string",
-              "maxLength": 1024
-            }
-          },
-          "required": [
-            "id"
-          ],
-          "additionalProperties": false
-        }
-      },
-      "required": [
-        "query"
-      ],
-      "additionalProperties": false
-    }
-  },
-  {
     "name": "api_put_apps_slug_environment_commerce_connection",
     "description": "PUT /apps/{slug}/{environment}/commerce/connection. REST permission: owner-or-admin.",
     "inputSchema": {
@@ -3437,17 +3181,15 @@
           "properties": {
             "ids": {
               "type": "string",
-              "pattern": "^[1-9]\\d*(,[1-9]\\d*)*$"
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(,[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})*$/i"
             },
             "authorId": {
-              "type": "integer",
-              "minimum": 0,
-              "exclusiveMinimum": true
+              "type": "string",
+              "format": "uuid"
             },
             "categoryId": {
-              "type": "integer",
-              "minimum": 0,
-              "exclusiveMinimum": true
+              "type": "string",
+              "format": "uuid"
             },
             "limit": {
               "type": "integer",
@@ -3466,9 +3208,8 @@
               "maxLength": 200
             },
             "tagId": {
-              "type": "integer",
-              "minimum": 0,
-              "exclusiveMinimum": true
+              "type": "string",
+              "format": "uuid"
             }
           },
           "required": [],
@@ -3944,8 +3685,7 @@
             },
             "publishedRevision": {
               "type": "integer",
-              "minimum": 0,
-              "exclusiveMinimum": true
+              "exclusiveMinimum": 0
             },
             "productionBuildId": {
               "type": "string",
@@ -4078,6 +3818,11 @@
             },
             "draft": {
               "type": "boolean"
+            },
+            "expectedUpdatedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "The record's updatedAt when it was loaded. The save fails with 409 if someone saved it since."
             }
           },
           "required": [
@@ -4186,6 +3931,11 @@
             },
             "draft": {
               "type": "boolean"
+            },
+            "expectedUpdatedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "The record's updatedAt when it was loaded. The save fails with 409 if someone saved it since."
             }
           },
           "required": [
@@ -4291,6 +4041,50 @@
     }
   },
   {
+    "name": "api_publishing_preview",
+    "description": "GET /admin/{slug}/{environment}/publishing/{resource}/{id}/preview-link. REST permission: editor.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "type": "string",
+              "enum": [
+                "posts",
+                "pages",
+                "authors",
+                "categories",
+                "tags",
+                "media",
+                "header",
+                "footer",
+                "site",
+                "landingPages",
+                "redirects"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          "required": [
+            "resource",
+            "id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "params"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "api_publishing_restore",
     "description": "POST /admin/{slug}/{environment}/publishing/{resource}/{id}/restore. REST permission: editor.",
     "inputSchema": {
@@ -4350,12 +4144,12 @@
     }
   },
   {
-    "name": "api_publishing_media_upload",
-    "description": "POST /admin/{slug}/{environment}/media/upload. REST permission: editor.",
+    "name": "api_publishing_media_upload_create",
+    "description": "POST /admin/{slug}/{environment}/media/uploads. REST permission: editor.",
     "inputSchema": {
       "type": "object",
       "properties": {
-        "query": {
+        "body": {
           "type": "object",
           "properties": {
             "filename": {
@@ -4369,6 +4163,10 @@
               "minLength": 1,
               "maxLength": 100
             },
+            "size": {
+              "type": "integer",
+              "exclusiveMinimum": 0
+            },
             "alt": {
               "type": "string",
               "minLength": 1,
@@ -4378,17 +4176,40 @@
           "required": [
             "filename",
             "mimeType",
+            "size",
             "alt"
           ],
           "additionalProperties": false
-        },
-        "bodyBase64": {
-          "type": "string"
         }
       },
       "required": [
-        "query",
-        "bodyBase64"
+        "body"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "api_publishing_media_upload_complete",
+    "description": "POST /admin/{slug}/{environment}/media/uploads/{id}/complete. REST permission: editor.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "params"
       ],
       "additionalProperties": false
     }
@@ -4430,7 +4251,8 @@
               "enum": [
                 "owner",
                 "admin",
-                "editor"
+                "editor",
+                "contributor"
               ]
             }
           },
@@ -4492,7 +4314,8 @@
               "enum": [
                 "owner",
                 "admin",
-                "editor"
+                "editor",
+                "contributor"
               ]
             }
           },
@@ -5158,6 +4981,35 @@
         "id",
         "expectedVersion",
         "operationId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "media_upload",
+    "description": "Upload an image to the configured tenant environment's media and return its record, with the public url. JPEG, PNG, WebP or AVIF up to 10 MiB and 40 megapixels; SVG up to 1 MiB, cleaned on upload. Reference it in content by its id. Requires editor access.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "filename": {
+          "type": "string"
+        },
+        "mimeType": {
+          "type": "string"
+        },
+        "alt": {
+          "type": "string"
+        },
+        "dataBase64": {
+          "type": "string",
+          "contentEncoding": "base64"
+        }
+      },
+      "required": [
+        "filename",
+        "mimeType",
+        "alt",
+        "dataBase64"
       ],
       "additionalProperties": false
     }

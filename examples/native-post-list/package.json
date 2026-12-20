@@ -11,8 +11,8 @@
     "build": "expo export --platform ios --platform android"
   },
   "dependencies": {
-    "@groovepost/app-sdk": "0.6.8",
-    "@groovepost/app-native": "0.1.3",
+    "@groovepost/app-sdk": "0.9.0",
+    "@groovepost/app-native": "0.2.2",
     "expo": "57.0.25",
     "react": "19.2.3",
     "react-native": "0.86.3",
@@ -21,8 +21,5 @@
   "devDependencies": {
     "@types/react": "19.2.14",
     "typescript": "5.7.3"
-  },
-  "overrides": {
-    "@danielmarkland/publishing-contracts": "0.15.0"
   }
 }
